@@ -3,7 +3,7 @@ name: 360T7 Firmware (Lite)
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "30 23 * * 2"
+    - cron: "0 23 * * 2"
 
 permissions:
   contents: write
