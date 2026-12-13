@@ -1,4 +1,4 @@
-name: 360T7 Firmware (Full)
+name: 360T7 256M Firmware (Full)
 
 on:
   workflow_dispatch: {}
@@ -92,15 +92,15 @@ jobs:
           find immortalwrt/bin/targets/ -name "*factory*.bin" -exec cp {} release/ \;
           cd release
           [ "$(ls -A .)" ] || exit 1
-          for f in *sysupgrade*.bin; do mv -f "$f" 360t7-full-sysupgrade.bin; done
-          for f in *factory*.bin; do mv -f "$f" 360t7-full-factory.bin; done
+          for f in *sysupgrade*.bin; do mv -f "$f" nw874-full-sysupgrade.bin; done
+          for f in *factory*.bin; do mv -f "$f" nw874-full-factory.bin; done
           echo "TAG_NAME=nw874-full-$(date +'%Y%m%d-%H%M')" >> $GITHUB_ENV
-          echo "RELEASE_NAME=360T7 Full $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_ENV
+          echo "RELEASE_NAME=360T7 256M Full $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_ENV
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 360t7-full
+          name: nw874-full
           path: release/*
 
       - name: Create Release
