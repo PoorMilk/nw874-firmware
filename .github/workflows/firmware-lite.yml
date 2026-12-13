@@ -94,7 +94,7 @@ jobs:
           [ "$(ls -A .)" ] || exit 1
           for f in *sysupgrade*.bin; do mv -f "$f" 360t7-lite-sysupgrade.bin; done
           for f in *factory*.bin; do mv -f "$f" 360t7-lite-factory.bin; done
-          echo "TAG_NAME=360t7-lite-$(date +'%Y%m%d_%H%M')" >> $GITHUB_ENV
+          echo "TAG_NAME=nw874-lite-$(date +'%Y%m%d-%H%M')" >> $GITHUB_ENV
           echo "RELEASE_NAME=360T7 Lite $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_ENV
 
       - name: Upload Artifact
@@ -109,6 +109,10 @@ jobs:
           files: release/*
           tag_name: ${{ env.TAG_NAME }}
           name: ${{ env.RELEASE_NAME }}
+          body: |
+            360T7 256MB（NW874）Lite 版固件
+            plugins: turboacc + eqos（仅基础转发与无线）
+            flash: LuCI - System - Backup / Flash Firmware
           make_latest: true
           generate_release_notes: false
 
