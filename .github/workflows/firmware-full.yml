@@ -104,7 +104,7 @@ jobs:
           for f in *sysupgrade*.bin; do mv -f "$f" nw874-full-sysupgrade.bin; done
           for f in *factory*.bin; do mv -f "$f" nw874-full-factory.bin; done
           echo "TAG_NAME=nw874-full-$(date +'%Y%m%d-%H%M')" >> $GITHUB_ENV
-          echo "RELEASE_NAME=360T7 256M Full $(date +'%Y-%m-%d %H:%M')" >> $GITHUB_ENV
+          echo "RELEASE_NAME=360T7 256M Full" >> $GITHUB_ENV
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
