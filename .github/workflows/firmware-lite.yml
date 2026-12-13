@@ -59,6 +59,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-openwrt-
 
+      - name: Apply Overlay Files
+        run: |
+          cd immortalwrt
+          if [ -d "$GITHUB_WORKSPACE/files" ]; then
+            cp -r "$GITHUB_WORKSPACE/files" ./
+            chmod +x ./files/etc/uci-defaults/* 2>/dev/null || true
+            find ./files -type f | sed 's/^/  /'
+          fi
+
       - name: Update Feeds and Configuration
         run: |
           chmod +x ${{ env.DIY_P1_SH }} ${{ env.DIY_P2_SH }}
