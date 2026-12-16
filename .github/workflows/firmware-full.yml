@@ -101,8 +101,22 @@ jobs:
           find immortalwrt/bin/targets/ -name "*factory*.bin" -exec cp {} release/ \;
           cd release
           [ "$(ls -A .)" ] || exit 1
-          for f in *sysupgrade*.bin; do mv -f "$f" nw874-full-sysupgrade.bin; done
-          for f in *factory*.bin; do mv -f "$f" nw874-full-factory.bin; done
+          # 上游现在只产出 sysupgrade 镜像，factory 可能不存在，不能直接 glob 后 mv
+          shopt -s nullglob
+          sysup=(*sysupgrade*.bin)
+          if [ ${#sysup[@]} -eq 1 ]; then
+            mv -f "${sysup[0]}" nw874-full-sysupgrade.bin
+          elif [ ${#sysup[@]} -gt 1 ]; then
+            for f in "${sysup[@]}"; do mv -f "$f" "nw874-full-$f"; done
+          else
+            echo "no sysupgrade image found" >&2; exit 1
+          fi
+          fac=(*factory*.bin)
+          if [ ${#fac[@]} -eq 1 ]; then
+            mv -f "${fac[0]}" nw874-full-factory.bin
+          elif [ ${#fac[@]} -gt 1 ]; then
+            for f in "${fac[@]}"; do mv -f "$f" "nw874-full-$f"; done
+          fi
           echo "TAG_NAME=nw874-full-$(date +'%Y%m%d-%H%M')" >> $GITHUB_ENV
           echo "RELEASE_NAME=360T7 256M Full" >> $GITHUB_ENV
 
