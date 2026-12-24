@@ -5,8 +5,9 @@
 # echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 
 # ---------------------------------------------------------------------------
-# 第三方 LuCI 主题：只安装主题包本身，不引入附带的应用/插件
-#   luci-theme-bootstrap 为 LuCI 官方内置主题（feeds/luci/themes），无需克隆
+# LuCI 主题：只保留 design（其余主题全部移除）
+#   bootstrap 自带 bootstrap / bootstrap-dark / bootstrap-light 三个主题包，太臃肿；
+#   footstrap / 7dollar / aurora / maofan / vantage / argon 全部移除，不再克隆
 # 用法：clone_theme <包目录名> <仓库地址> <分支> [仓库内的包子目录]
 # ---------------------------------------------------------------------------
 clone_theme() {
@@ -33,35 +34,6 @@ clone_theme() {
 	rm -rf "package/$name/.git" "$tmp"
 }
 
-# 7dollar 的 menu.d 会按“当前主题是 7dollar”条件注入 admin/home、admin/clients、admin/apps 三个菜单。
-# LuCI 把菜单树缓存在浏览器 sessionStorage 里，切换主题不会刷新缓存，残留的 Home/设备/Apps 在别的主题里
-# 点开就会 404（Request path "admin/home" is invalid）。这里只保留“外观”页，去掉这三个条件菜单。
-strip_7dollar_ghost_menus() {
-	local f="package/luci-theme-7dollar/root/usr/share/luci/menu.d/luci-theme-7dollar.json"
-	[ -f "$f" ] || return 0
-	cat > "$f" <<'EOF'
-{
-	"admin/system/appearance": {
-		"title": "Appearance",
-		"order": 3,
-		"action": {
-			"type": "view",
-			"path": "7dollar/appearance"
-		},
-		"depends": {
-			"acl": [ "luci-theme-7dollar" ]
-		}
-	}
-}
-EOF
-}
-
 clone_theme luci-theme-design    https://github.com/0x676e67/luci-theme-design js
 # design 是 Lua 模板主题（luasrc/view/themes/design/*.htm），需要 Lua 运行时桥接才能渲染
 sed -i 's|^LUCI_DEPENDS:=.*|LUCI_DEPENDS:=+luci-lua-runtime +luci-compat|' package/luci-theme-design/Makefile
-clone_theme luci-theme-footstrap https://github.com/VizzleTF/luci-theme-footstrap main luci-theme-footstrap
-clone_theme luci-theme-7dollar   https://github.com/itsmaiGe/luci-theme-7dollar main
-strip_7dollar_ghost_menus
-clone_theme luci-theme-aurora    https://github.com/eamonxg/luci-theme-aurora master
-clone_theme luci-theme-maofan    https://github.com/huladabang/luci-theme-maofan main packages/luci-theme-maofan
-clone_theme luci-theme-vantage   https://github.com/anothaDev/luci-theme-vantage main luci-theme-vantage
